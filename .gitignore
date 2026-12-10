@@ -10,3 +10,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Electron release build output
+dist/
+release/
