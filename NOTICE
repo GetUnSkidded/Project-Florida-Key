@@ -1,0 +1,22 @@
+Florida Key Game
+Copyright 2026 Florida Key Game contributors
+
+The Florida Key Game source code is licensed under the Apache License,
+Version 2.0 (the "License"); you may not use the code except in compliance
+with the License. You may obtain a copy of the License in the LICENSE file
+in this repository, or at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Third-party assets exclusion
+-----------------------------
+
+The Apache License 2.0 grant above covers the project's source code only.
+It does NOT cover bundled third-party assets, including the building and
+traffic-car packs, the Alphaland road network (including map-source.glb
+and its chunked copies), the signal kit, the El Camino mesh, textures,
+and sounds. Those assets remain under their respective owners' rights and
+licences: some are CC0/CC BY (see the credits in the in-game help menu
+and project docs), while owner-provided packs have unconfirmed
+redistribution rights. Contributors and users must not assume any
+redistribution or reuse rights for bundled third-party assets.

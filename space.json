@@ -1,0 +1,9 @@
+{
+  "description": "A playable 3D Florida Key game map with roads, procedurally generated terrain, and ocean traced from a blueprint.",
+  "entry": "index.html",
+  "managedCronJobs": [],
+  "name": "Florida Key Game",
+  "platformVersion": 15,
+  "runtime": "static",
+  "slug": "florida-key-game"
+}

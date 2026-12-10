@@ -1,0 +1,12 @@
+node_modules/
+.space-build/
+.space-build-cloudflare/
+.space-build-cvm/
+.harness/
+audits/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example

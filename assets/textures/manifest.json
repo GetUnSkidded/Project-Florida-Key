@@ -1,0 +1,242 @@
+{
+  "sets": {
+    "grass": {
+      "assetId": "Grass004",
+      "displayName": "Grass 004",
+      "url": "https://ambientcg.com/a/Grass004",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "why": "lush dense short green lawn, detailed blades, no obvious hero leaves to repeat"
+    },
+    "sand": {
+      "assetId": "Ground101",
+      "displayName": "Ground 101",
+      "url": "https://ambientcg.com/a/Ground101",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "why": "fine clean near-white Florida beach sand, smooth (rejected strongly rippled Ground092/098)"
+    },
+    "dirtGrass": {
+      "assetId": "Ground003",
+      "displayName": "Ground 003",
+      "url": "https://ambientcg.com/a/Ground003",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "why": "patchy dirt+sparse grass transition band; 1K is enough under grass/sand alpha"
+    },
+    "water": {
+      "assetId": "procedural",
+      "displayName": "Procedural water normals + foam",
+      "url": null,
+      "license": "CC0 1.0 (original staging work)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "why": "ambientCG has no open-ocean normal set; periodic spectral generation tiles exactly"
+    }
+  },
+  "files": {
+    "grass": {
+      "color": {
+        "parts": [
+          "color.part-0.bin",
+          "color.part-1.bin"
+        ],
+        "bytes": 7644307,
+        "sha256": "735b141c8f1972e70a45879424f1238fea9f887324173097785f4ac36e67e9a3",
+        "source": "Grass004_2K-JPG_Color.jpg",
+        "transform": "original ambientCG 2K JPG"
+      },
+      "normal": {
+        "parts": [
+          "normal.part-0.bin",
+          "normal.part-1.bin"
+        ],
+        "bytes": 10015079,
+        "sha256": "15ccad231764049d6581a52076d02bb6b627df77895cb0508e4017d8a4877fef",
+        "source": "Grass004_2K-JPG_NormalGL.jpg",
+        "transform": "original ambientCG NormalGL JPG chunked <=6MiB"
+      },
+      "roughness": {
+        "file": "roughness.jpg",
+        "bytes": 217874,
+        "sha256": "34fb5fc6ad3ef0277445482cc386a73647aa233471eac800a24c5e810ea66bc6",
+        "source": "Grass004_2K-JPG_Roughness.jpg",
+        "transform": "downscaled 2048->1024, JPEG q88 (roughness is low-frequency); values remapped to 0.78-1.0 roughness (source mean was unphysically glossy for dry ground)"
+      }
+    },
+    "sand": {
+      "color": {
+        "file": "color.jpg",
+        "bytes": 3570964,
+        "sha256": "eb3042a16f675dddedcd74accc2576d86b29d8f135c8031e6b840e46750bdf6e",
+        "source": "Ground101_2K-JPG_Color.jpg",
+        "transform": "original ambientCG 2K JPG"
+      },
+      "normal": {
+        "file": "normal.jpg",
+        "bytes": 185712,
+        "sha256": "c49f1ffe1f16b3b37aeee23a2836f5a54f0289b98d428de469cd77bbdd32d218",
+        "source": "Ground101_2K-JPG_NormalGL.jpg",
+        "transform": "downscaled 2048->1024, JPEG q92 (fine low-relief sand; saves ~4.6MB)"
+      },
+      "roughness": {
+        "file": "roughness.jpg",
+        "bytes": 63435,
+        "sha256": "66c88b2cca8a58857c4a5ffe15feeb55330a9806f30c7c2c5cb081fbfa4a63d6",
+        "source": "Ground101_2K-JPG_Roughness.jpg",
+        "transform": "downscaled 2048->1024, JPEG q88 (roughness is low-frequency); values remapped to 0.82-1.0 roughness (source mean was unphysically glossy for dry ground)"
+      }
+    },
+    "dirtGrass": {
+      "color": {
+        "file": "color.jpg",
+        "bytes": 2016811,
+        "sha256": "97849943ad98437d84fbb257a5d498134fbe52308ebb3985dab6577514a86037",
+        "source": "Ground003_1K-JPG_Color.jpg",
+        "transform": "original ambientCG 1K JPG (transition layer only)"
+      },
+      "normal": {
+        "file": "normal.jpg",
+        "bytes": 2488204,
+        "sha256": "34a57939216340045f33d3337a38f1af588df8077914c70b0b186fe127271edf",
+        "source": "Ground003_1K-JPG_NormalGL.jpg",
+        "transform": "original ambientCG NormalGL JPG"
+      },
+      "roughness": {
+        "file": "roughness.jpg",
+        "bytes": 153900,
+        "sha256": "19279f620c5fd8baf8d4154200c9a14bd94aeeb0378779563f64fbf1ed4d06a2",
+        "source": "Ground003_1K-JPG_Roughness.jpg",
+        "transform": "original ambientCG 1K JPG; values remapped to 0.8-1.0 roughness (source mean was unphysically glossy for dry ground)"
+      }
+    },
+    "water": {
+      "normalA": {
+        "file": "normalA.jpg",
+        "bytes": 122221,
+        "sha256": "b2b0ce23f3c134fba31e559672e6b9647b6e42eb040e2727674c68320292179f",
+        "source": "procedurally generated in staging (periodic spectral waves)",
+        "transform": "1024x1024 tileable OpenGL normal, JPEG q92; original work, CC0"
+      },
+      "normalB": {
+        "file": "normalB.jpg",
+        "bytes": 152545,
+        "sha256": "8429e7acc3bbdb0be5d73848037e7bc919df0677c7007e7e148b8efabb570347",
+        "source": "procedurally generated in staging (periodic spectral waves)",
+        "transform": "1024x1024 tileable OpenGL normal, JPEG q92; original work, CC0"
+      },
+      "foam": {
+        "file": "foam.jpg",
+        "bytes": 26809,
+        "sha256": "3e643060771b3faf8332a4ce1104fc4885b6d8f1caf30489bc22175e6116b136",
+        "source": "procedurally generated in staging (periodic spectral noise)",
+        "transform": "512x512 tileable foam mask, JPEG q90; original work, CC0"
+      }
+    }
+  },
+  "roadTextures": {
+    "asphalt": {
+      "color": {
+        "file": "color.jpg",
+        "bytes": 5431586,
+        "sha256": "d427bc140fd984e7b5fb933ac72cffad6ffdb52e84e7240dabdce4090ef8d653",
+        "source": "Asphalt033_2K-JPG_Color.jpg"
+      },
+      "normal": {
+        "parts": [
+          "normal.part-0.bin",
+          "normal.part-1.bin"
+        ],
+        "bytes": 9673280,
+        "sha256": "76c39fecbd6fcdb0f412bcfe24327bb6aaabac740423888b7cea87af4f6ab863",
+        "source": "Asphalt033_2K-JPG_NormalGL.jpg"
+      },
+      "roughness": {
+        "file": "roughness.jpg",
+        "bytes": 2878188,
+        "sha256": "e21108d1f8f5af3a1b48e3f71da23239dfc6921768b13b9f92900604f82c535f",
+        "source": "Asphalt033_2K-JPG_Roughness.jpg"
+      },
+      "ao": {
+        "file": "ao.jpg",
+        "bytes": 3863012,
+        "sha256": "60b508636b528a1cdb0eb4e872d9f038d22aabb0b64493b9733427af2eb3df74",
+        "source": "Asphalt033_2K-JPG_AmbientOcclusion.jpg"
+      }
+    },
+    "pavement": {
+      "color": {
+        "file": "color.jpg",
+        "bytes": 6717902,
+        "sha256": "4f537fe5e9416f29b9b16005f4d9011487564402da4872a3c1267655523606af",
+        "source": "Concrete047A_2K-JPG_Color.jpg"
+      },
+      "normal": {
+        "parts": [
+          "normal.part-0.bin",
+          "normal.part-1.bin"
+        ],
+        "bytes": 8358949,
+        "sha256": "8374f24c1e65a8cf406b56b85c6b49f7ccca4c9c2080cb4dfa0e25e401739f99",
+        "source": "Concrete047A_2K-JPG_NormalGL.jpg"
+      },
+      "roughness": {
+        "file": "roughness.jpg",
+        "bytes": 3079558,
+        "sha256": "dc45a2851f82297ce883d70171ac481bc880594902d317e29a9d867d8966d3e3",
+        "source": "Concrete047A_2K-JPG_Roughness.jpg"
+      },
+      "ao": {
+        "file": "ao.jpg",
+        "bytes": 3159294,
+        "sha256": "f10d43ef7e33e18af4056b6fa461ad5194ff0ad627e93b1cc1280a7dff4f83f6",
+        "source": "Concrete047A_2K-JPG_AmbientOcclusion.jpg"
+      }
+    },
+    "concrete": {
+      "color": {
+        "file": "color.jpg",
+        "bytes": 1156573,
+        "sha256": "fa27982687596d7aa080db1e9b88c30f48a3c32eb3e50b27a2ea27c431e4cde9",
+        "source": "Concrete034_2K-JPG_Color.jpg"
+      },
+      "normal": {
+        "file": "normal.jpg",
+        "bytes": 3325261,
+        "sha256": "b077dfe6b3b8fbe794d82b9014d030fa01984a25ab67d2e21310995e6ea5b881",
+        "source": "Concrete034_2K-JPG_NormalGL.jpg"
+      },
+      "roughness": {
+        "file": "roughness.jpg",
+        "bytes": 879275,
+        "sha256": "fd39973b8ef8212d1c99d18b6665595db3ab96f1c124e062fea52b9bda4ffa63",
+        "source": "Concrete034_2K-JPG_Roughness.jpg"
+      }
+    },
+    "metal": {
+      "color": {
+        "file": "color.jpg",
+        "bytes": 3659788,
+        "sha256": "690e45e89203ab1a1b1863e90197334eb33418cec56db403616cbc0d28fb0294",
+        "source": "Metal027_2K-JPG_Color.jpg"
+      },
+      "normal": {
+        "file": "normal.jpg",
+        "bytes": 6850809,
+        "sha256": "b2a65d05e79b8a1cd327b7d2205314cd4e866680fcb3d0e9aaa2d3e751b3d524",
+        "source": "Metal027_2K-JPG_NormalGL.jpg"
+      },
+      "roughness": {
+        "file": "roughness.jpg",
+        "bytes": 2695719,
+        "sha256": "e6954bfb0bb8c7d3751e93982d00449681e5b6b3b730e98e5b6430b6d008712d",
+        "source": "Metal027_2K-JPG_Roughness.jpg"
+      },
+      "metalness": {
+        "file": "metalness.jpg",
+        "bytes": 16545,
+        "sha256": "b65d6b9091747bd81ee58adedcb6209d8ee21b2bde9298d7216989ada85ef622",
+        "source": "Metal027_2K-JPG_Metalness.jpg"
+      }
+    }
+  }
+}

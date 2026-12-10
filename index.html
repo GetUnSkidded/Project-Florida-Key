@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Florida Key Game — Island Build</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+<div id="scene"></div>
+
+<div id="hud">
+  <div id="hud-compass" aria-hidden="true">
+    <div id="hud-compass-window"><div id="hud-compass-strip"></div></div>
+    <div id="hud-compass-pointer"></div>
+    <div id="hud-compass-deg">0° N</div>
+  </div>
+
+  <div id="hud-radio-strip" aria-hidden="true">
+    <div class="hud-radio-logos"></div>
+    <div id="hud-radio-rule"></div>
+    <div id="hud-radio-name"></div>
+    <div id="hud-radio-sub"></div>
+  </div>
+
+  <div id="hud-topright">
+    <div id="hud-clock">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span id="clock">18:33 · Sunset</span>
+    </div>
+    <button id="btnSound" class="hud-icon-btn" type="button" aria-label="Sound on — press N">
+      <span class="hud-btn-icon"></span>
+    </button>
+    <button id="hud-btn-help" class="hud-icon-btn" type="button" aria-label="Help — press H">
+      <span class="hud-btn-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="12" r="9"/><path d="M12 17.2h.01"/></svg>
+      </span>
+    </button>
+  </div>
+
+  <div id="hud-bottomleft">
+    <div id="hud-zone">Florida Key</div>
+    <div id="hud-map-row">
+      <canvas id="hud-minimap-canvas" width="496" height="380"></canvas>
+      <div id="hud-chips">
+        <span id="hud-chip-handbrake" class="hud-chip" title="Handbrake">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 8.5v7m5-7v7M9.5 12h5"/></svg>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div id="hud-toasts" aria-live="polite"></div>
+
+  <div id="hud-street-announce" aria-live="polite">
+    <div id="hud-street-announce-rule"></div>
+    <div id="hud-street-announce-name"></div>
+  </div>
+
+  <div id="hud-help" role="dialog" aria-modal="true" aria-label="Help">
+    <div id="hud-help-card">
+      <div class="hud-help-head">
+        <h1>Florida <span>Key</span></h1>
+        <button id="hud-help-close" type="button" aria-label="Close help">✕</button>
+      </div>
+      <div class="hud-help-cols">
+        <section>
+          <h2>Drive</h2>
+          <dl>
+            <dt>W A S D / ←↑↓→</dt><dd>Drive &amp; steer</dd>
+            <dt>Space</dt><dd>Handbrake</dd>
+            <dt>Mouse wheel</dt><dd>Radio station</dd>
+            <dt>R</dt><dd>Radio on / off</dd>
+            <dt>+ / −</dt><dd>Camera zoom</dd>
+            <dt>Backspace</dt><dd>Reset car</dd>
+          </dl>
+        </section>
+        <section>
+          <h2>World</h2>
+          <dl>
+            <dt>C</dt><dd>Orbit camera</dd>
+            <dt>M</dt><dd>Top-down map</dd>
+            <dt>T</dt><dd>Skip an hour</dd>
+            <dt>Shift + T</dt><dd>Pause time</dd>
+            <dt>N</dt><dd>Sound on / off (all audio)</dd>
+            <dt>H / Esc</dt><dd>This menu</dd>
+            <dt>F2</dt><dd>Traffic paths (debug)</dd>
+          </dl>
+        </section>
+      </div>
+      <footer id="hud-credits">
+        El Camino model provided by the user. Road network: “City infrastructure base map” by Alphaland, via Sketchfab. Sky: “Belfast Sunset (Pure Sky)”, Poly Haven (CC0). Textures: ambientCG (CC0) — Asphalt 033, Concrete 047A, Concrete 034, Metal 027, Grass 004, Ground 101, Ground 003. Ambient sounds: CC0 via Openverse / Freesound. Engine sound: RevForge by Wasabules (MIT) — physical engine simulation, github.com/Wasabules/revforge. Live radio stations via radio-browser.info. Suspension, collision and radio-tuning sounds provided by the user. Traffic signal models: California signal kit provided by the user. Brake squeal: “Squeaky_Brakes.wav” by tiredoldwhiteman (CC BY 3.0) and “squeaky brakes dry.aif” by IEDLabs (CC BY 4.0), via Freesound/Openverse. Traffic horns (CC0, via Openverse/Freesound): “car_horn.wav” by KRAFTWERK2K1, “Beep Beep.mp3” by DigPro120, “Car Horn” and “Truck Horn” by danlucaz. Buildings and traffic car models provided by the user. HUD layout inspired by the F5 Studio “GTA VI Inspired HUD” docs — no copied assets; all icons are original inline SVG.
+      </footer>
+    </div>
+  </div>
+
+  <div id="hud-loading">
+    <div class="hud-loading-inner">
+      <h1>Florida <span>Key</span></h1>
+      <p class="hud-loading-sub">Sunset drive</p>
+      <div id="hud-loading-bar"><div id="hud-loading-bar-fill"></div></div>
+      <div class="hud-loading-row">
+        <span id="hud-loading-label">Loading…</span>
+        <span id="hud-loading-pct">0%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="drivePad" id="touchPad">
+  <button class="ctl" id="padL">◀</button>
+  <button class="ctl" id="padU">▲ Gas</button>
+  <button class="ctl" id="padD">▼ Brake</button>
+  <button class="ctl" id="padR">▶</button>
+</div>
+
+<div id="errBox"></div>
+
+<script src="assets/three-webgpu.js"></script>
+<script src="assets/js/main.bundle.js"></script>
+</body>
+</html>

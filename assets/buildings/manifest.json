@@ -1,0 +1,290 @@
+{
+ "house01": {
+  "w": 36.5,
+  "d": 18.274,
+  "h": 13.971,
+  "tris": 5152,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/House_Type_01/HOUSE_01_DEF.obj"
+ },
+ "house02": {
+  "w": 27.415,
+  "d": 17.274,
+  "h": 13.971,
+  "tris": 4976,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/House_Type_01/HOUSE_02_DEF.obj"
+ },
+ "house03": {
+  "w": 20.5,
+  "d": 12.603,
+  "h": 11.971,
+  "tris": 2354,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/House_Type_01/HOUSE_03_DEF.obj"
+ },
+ "house04": {
+  "w": 26.541,
+  "d": 14.552,
+  "h": 13.971,
+  "tris": 3813,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/House_Type_01/HOUSE_04_DEF.obj"
+ },
+ "house05": {
+  "w": 16.5,
+  "d": 10.588,
+  "h": 9.971,
+  "tris": 2118,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/House_Type_01/HOUSE_05_DEF.obj"
+ },
+ "house06": {
+  "w": 21.582,
+  "d": 16.552,
+  "h": 10.971,
+  "tris": 3021,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/House_Type_01/HOUSE_06_DEF.obj"
+ },
+ "house07": {
+  "w": 20.642,
+  "d": 14.484,
+  "h": 9.971,
+  "tris": 3044,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/House_Type_01/HOUSE_07_DEF.obj"
+ },
+ "house08": {
+  "w": 10.572,
+  "d": 14.5,
+  "h": 9.148,
+  "tris": 3329,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/House_Type_02/HOUSE_08_DEF.obj"
+ },
+ "house09": {
+  "w": 12.534,
+  "d": 16.5,
+  "h": 8.313,
+  "tris": 3024,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/House_Type_02/HOUSE_09_DEF.obj"
+ },
+ "house10": {
+  "w": 17.036,
+  "d": 14.552,
+  "h": 13.148,
+  "tris": 6375,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/House_Type_02/HOUSE_10_DEF.obj"
+ },
+ "bld01": {
+  "w": 14.707,
+  "d": 20.707,
+  "h": 16.5,
+  "tris": 6982,
+  "parts": 2,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/Building_Type_01/BUILDING_01_DEF.obj"
+ },
+ "bld02": {
+  "w": 18.707,
+  "d": 20.707,
+  "h": 20.5,
+  "tris": 9946,
+  "parts": 2,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/Building_Type_01/BUILDING_02_DEF.obj"
+ },
+ "bld03": {
+  "w": 39.414,
+  "d": 21.415,
+  "h": 16.5,
+  "tris": 12520,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/Building_Type_01/BUILDING_03_DEF.obj"
+ },
+ "bld04": {
+  "w": 35.958,
+  "d": 20.914,
+  "h": 15.25,
+  "tris": 8023,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/Building_Type_01/BUILDING_04_DEF.obj"
+ },
+ "bld05": {
+  "w": 31.958,
+  "d": 20.914,
+  "h": 19.25,
+  "tris": 9325,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-15-building/source/HOUSE_PACK_02_extracted/HOUSE_PACK_02/01_MODEL/Building_Type_01/BUILDING_05_DEF.obj"
+ },
+ "modularA": {
+  "w": 17.1,
+  "d": 17.211,
+  "h": 19.006,
+  "tris": 24288,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-building-modular-24-model/source/PACK_MODULAR_01_extracted/PACK_MODULAR_01/01_MODEL/A_EXPO.obj"
+ },
+ "modularB": {
+  "w": 17.1,
+  "d": 17.211,
+  "h": 15.3,
+  "tris": 26456,
+  "parts": 1,
+  "source": "raw/Buildings/pack-low-poly-building-modular-24-model/source/PACK_MODULAR_01_extracted/PACK_MODULAR_01/01_MODEL/A_EXPO.obj"
+ },
+ "warehouse1": {
+  "w": 20.38,
+  "d": 12.385,
+  "h": 5.205,
+  "tris": 454,
+  "parts": 1,
+  "source": "raw/Buildings/pack-realistic-3-warehouse/source/BUILDING_STYLIZED_extracted/PACK_BUILDING_REALIST/01_Model/Warehouse_01_01.obj"
+ },
+ "warehouse2": {
+  "w": 16.38,
+  "d": 12.385,
+  "h": 5.205,
+  "tris": 454,
+  "parts": 1,
+  "source": "raw/Buildings/pack-realistic-3-warehouse/source/BUILDING_STYLIZED_extracted/PACK_BUILDING_REALIST/01_Model/Warehouse_01_02.obj"
+ },
+ "warehouse3": {
+  "w": 12.38,
+  "d": 12.385,
+  "h": 5.205,
+  "tris": 394,
+  "parts": 1,
+  "source": "raw/Buildings/pack-realistic-3-warehouse/source/BUILDING_STYLIZED_extracted/PACK_BUILDING_REALIST/01_Model/Warehouse_01_03.obj"
+ },
+ "woodhouse": {
+  "w": 2.0,
+  "d": 1.136,
+  "h": 0.642,
+  "tris": 8526,
+  "parts": 1,
+  "source": "raw/Buildings/PetrDostal/01- American.wood.house/9b8e6ee91b664f18be1d185eeb518150.dae"
+ },
+ "motelK": {
+  "w": 0.625,
+  "d": 0.344,
+  "h": 0.086,
+  "tris": 6351,
+  "parts": 3,
+  "source": "raw/Buildings/kanistra/01- Motel/abb6209ebded40c99752d457826af1b9.fbx"
+ },
+ "motelRetro": {
+  "w": 0.473,
+  "d": 0.368,
+  "h": 0.069,
+  "tris": 13620,
+  "parts": 1,
+  "source": "raw/Buildings/Desertsage/01- Retro.Motel.Scene.with.4K.Textures.Low.poly/2257e3d6f45c42088c4342b0c2a67220.fbx"
+ },
+ "gas": {
+  "w": 0.205,
+  "d": 0.117,
+  "h": 0.041,
+  "tris": 1240,
+  "parts": 1,
+  "source": "raw/Buildings/kanistra/03- Gas.Station/cc0a32239b294961b4b6d51ce76b0f95.fbx"
+ },
+ "watertower": {
+  "w": 10.113,
+  "d": 11.125,
+  "h": 20.428,
+  "tris": 11449,
+  "parts": 2,
+  "source": "raw/Buildings/JosBaltazar/01- Water.Tower/1db0363400074e0ca28f32845b4b70e7.fbx"
+ },
+ "mobile": {
+  "w": 1.744,
+  "d": 0.842,
+  "h": 0.47,
+  "tris": 3578,
+  "parts": 8,
+  "source": "raw/Buildings/l4z0rr0b0tz/01- Single.Wide.Mobile.Home.with.Trailer/98c24de18bfc40ec8d7b9759bd01a23a.fbx"
+ },
+ "chapel": {
+  "w": 4.401,
+  "d": 7.783,
+  "h": 6.323,
+  "tris": 3104,
+  "parts": 4,
+  "source": "raw/Buildings/low_poly_portuguese_chapel/scene.gltf"
+ },
+ "firestation": {
+  "w": 31.266,
+  "d": 23.61,
+  "h": 10.568,
+  "tris": 3784,
+  "parts": 1,
+  "source": "raw/Buildings/fire-station-no-1/source/FireStation1.fbx"
+ },
+ "police": {
+  "w": 32.8,
+  "d": 17.945,
+  "h": 10.5,
+  "tris": 9242,
+  "parts": 1,
+  "source": "raw/police.glb"
+ },
+ "diner": {
+  "w": 27.541,
+  "d": 28.491,
+  "h": 6.726,
+  "tris": 1000,
+  "parts": 2,
+  "source": "raw/Buildings/diner/source/DINER_extracted/DINER/Models/DINER.fbx"
+ },
+ "indFire": {
+  "w": 35.073,
+  "d": 21.809,
+  "h": 5.73,
+  "tris": 4776,
+  "parts": 2,
+  "source": "raw/Buildings/kanistra/02- Industrial.Buildings.Pack/707e11c7c0e549a5957dc968fda472ca.fbx"
+ },
+ "indSecurity": {
+  "w": 6.851,
+  "d": 7.461,
+  "h": 3.152,
+  "tris": 1033,
+  "parts": 1,
+  "source": "raw/Buildings/kanistra/02- Industrial.Buildings.Pack/707e11c7c0e549a5957dc968fda472ca.fbx"
+ },
+ "indSmallWh": {
+  "w": 17.436,
+  "d": 12.6,
+  "h": 4.368,
+  "tris": 1935,
+  "parts": 2,
+  "source": "raw/Buildings/kanistra/02- Industrial.Buildings.Pack/707e11c7c0e549a5957dc968fda472ca.fbx"
+ },
+ "indTempOffice": {
+  "w": 17.827,
+  "d": 13.995,
+  "h": 4.372,
+  "tris": 3331,
+  "parts": 2,
+  "source": "raw/Buildings/kanistra/02- Industrial.Buildings.Pack/707e11c7c0e549a5957dc968fda472ca.fbx"
+ },
+ "indOldWh": {
+  "w": 14.948,
+  "d": 11.389,
+  "h": 4.919,
+  "tris": 6367,
+  "parts": 2,
+  "source": "raw/Buildings/kanistra/02- Industrial.Buildings.Pack/707e11c7c0e549a5957dc968fda472ca.fbx"
+ },
+ "indWarehouse": {
+  "w": 18.901,
+  "d": 22.208,
+  "h": 5.732,
+  "tris": 2975,
+  "parts": 2,
+  "source": "raw/Buildings/kanistra/02- Industrial.Buildings.Pack/707e11c7c0e549a5957dc968fda472ca.fbx"
+ }
+}

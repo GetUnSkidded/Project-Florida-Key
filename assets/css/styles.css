@@ -1,0 +1,363 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b2a3f;font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#eaf6ff}
+#scene{position:fixed;inset:0}
+canvas{display:block}
+button,[role="button"]{min-height:36px;min-width:36px}
+#errBox{position:fixed;z-index:50;left:10px;right:10px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 12px);display:none;background:#5c1010;color:#ffd7d7;border:1px solid #ff8080;border-radius:8px;padding:10px;font-size:12px;white-space:pre-wrap}
+/* Touch drive pad (phones): bottom centre, above the shell bar. */
+#touchPad{position:fixed;z-index:15;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);display:none;gap:6px;justify-content:center}
+#touchPad .ctl{cursor:pointer;border:1px solid rgba(140,210,255,.4);background:rgba(10,44,66,.8);color:#eaf6ff;border-radius:8px;font-size:16px;font-weight:600;padding:10px 18px;user-select:none;-webkit-user-select:none;touch-action:none}
+@media (pointer:coarse){#touchPad{display:flex}}
+
+/* hud.css — GTA VI-style HUD. Append to assets/css/styles.css (or link after it).
+   No panels on the gameplay screen: thin pills, discs and text with shadow.
+   Sizes scale with screen height via --u (1 unit = 1/1080 of height,
+   the f5stud gta6_hud convention). Original styling; no Rockstar assets. */
+
+#hud {
+  --u: calc(100vh / 1080);
+  --pink: #f773a4;
+  --pink-hot: #ff5c9e;
+  --mint: #8ff0c8;
+  --ink: rgba(8, 12, 18, 0.52);
+  --ink-soft: rgba(8, 12, 18, 0.34);
+  --text: #fff;
+  --text-dim: rgba(255, 255, 255, 0.72);
+  position: fixed; inset: 0; z-index: 20;
+  pointer-events: none;
+  font-family: "Arial Narrow", "Helvetica Neue Condensed", Inter, system-ui, sans-serif;
+  color: var(--text);
+  text-shadow: 0 1px 3px rgba(0,0,0,.65), 0 0 14px rgba(0,0,0,.35);
+  opacity: 0; transition: opacity .6s ease;
+}
+#hud.hud-live { opacity: 1; }
+#hud button { pointer-events: auto; cursor: pointer; }
+
+/* ---------- compass, top centre ---------- */
+#hud-compass {
+  position: absolute; top: calc(26 * var(--u)); left: 50%;
+  transform: translateX(-50%); width: calc(340 * var(--u));
+  text-align: center;
+}
+#hud-compass-window {
+  overflow: hidden; height: calc(30 * var(--u));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+}
+#hud-compass-strip {
+  display: flex; width: max-content; will-change: transform;
+}
+.hud-compass-pt {
+  width: calc(49.5 * var(--u)); flex: 0 0 auto; /* 45deg * 1.1px */
+  font-size: calc(19 * var(--u)); font-weight: 700; letter-spacing: .08em;
+  color: var(--text-dim); line-height: calc(30 * var(--u));
+}
+.hud-compass-n { color: var(--mint); }
+#hud-compass-pointer {
+  width: 0; height: 0; margin: calc(-4 * var(--u)) auto 0;
+  border-left: calc(6 * var(--u)) solid transparent;
+  border-right: calc(6 * var(--u)) solid transparent;
+  border-top: calc(8 * var(--u)) solid var(--pink);
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.6));
+}
+#hud-compass-deg {
+  margin-top: calc(2 * var(--u));
+  font-size: calc(15 * var(--u)); font-weight: 600; letter-spacing: .14em;
+  color: var(--text-dim);
+}
+
+/* ---------- radio strip, below compass (gta6_radio look) ---------- */
+#hud-radio-strip {
+  position: absolute; top: calc(118 * var(--u)); left: 50%;
+  transform: translate(-50%, calc(-8 * var(--u)));
+  text-align: center; opacity: 0; transition: opacity .25s ease, transform .25s ease;
+}
+#hud-radio-strip.hud-radio-visible { opacity: 1; transform: translate(-50%, 0); }
+/* Carousel: 5-slot viewport, 7-slot track slid by hud.js (WAAPI tween,
+   transform only). Fixed 80u slots: 60u icon + 20u breathing room; the
+   centred icon scales to ~87u, matching the old 88u current size.
+   Icon SCALE is owned by hud.js WAAPI keyframes on the slot span
+   (settled scale inline) — NOT a CSS transition/keyframe here: the
+   track is rebuilt via innerHTML per station change, so a transition
+   never fires for the arriving icon (born with .hud-radio-current)
+   and size only appeared to tween around the off slot. */
+.hud-radio-logos {
+  width: calc(400 * var(--u)); height: calc(96 * var(--u));
+  margin: 0 auto; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.hud-radio-track {
+  display: flex; align-items: center; width: max-content; height: 100%;
+  will-change: transform;
+}
+.hud-radio-logo {
+  flex: 0 0 calc(80 * var(--u)); height: calc(88 * var(--u));
+  display: grid; place-items: center; opacity: .55;
+}
+.hud-radio-logo img {
+  width: calc(60 * var(--u)); height: calc(60 * var(--u)); object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.7));
+}
+.hud-radio-logo svg {
+  width: calc(38 * var(--u)); height: calc(38 * var(--u)); color: var(--text-dim);
+}
+.hud-radio-edge { opacity: .22; }
+.hud-radio-current { opacity: 1; animation: hud-radio-arrive .32s ease-out; }
+.hud-radio-current svg { color: var(--pink); }
+.hud-radio-leaving { animation: hud-radio-leave .32s ease-out; }
+@keyframes hud-radio-arrive { from { opacity: .65; } to { opacity: 1; } }
+@keyframes hud-radio-leave { from { opacity: 1; } to { opacity: .55; } }
+/* Station name/sub slide in from the side the new station entered. */
+#hud-radio-strip.hud-radio-tween #hud-radio-name,
+#hud-radio-strip.hud-radio-tween #hud-radio-sub {
+  animation: hud-radio-name-in .32s cubic-bezier(.22,.61,.21,1);
+}
+@keyframes hud-radio-name-in {
+  from { opacity: .25; transform: translateX(calc(var(--radio-dir, 1) * 16 * var(--u))); }
+  to { opacity: 1; transform: translateX(0); }
+}
+#hud-radio-rule {
+  width: calc(120 * var(--u)); height: 2px; margin: calc(8 * var(--u)) auto;
+  background: linear-gradient(90deg, transparent, var(--pink), transparent);
+}
+#hud-radio-name {
+  font-size: calc(19 * var(--u)); font-weight: 700; letter-spacing: .22em;
+}
+#hud-radio-sub {
+  margin-top: calc(3 * var(--u));
+  font-size: calc(14 * var(--u)); font-weight: 600; letter-spacing: .12em;
+  color: var(--text-dim);
+}
+
+/* ---------- clock + icon buttons, top right ---------- */
+#hud-topright {
+  position: absolute; top: calc(26 * var(--u)); right: calc(34 * var(--u));
+  display: flex; align-items: center; gap: calc(12 * var(--u));
+}
+#hud-clock {
+  display: flex; align-items: center; gap: calc(8 * var(--u));
+  font-size: calc(21 * var(--u)); font-weight: 700; letter-spacing: .1em;
+}
+#hud-clock svg { width: calc(21 * var(--u)); height: calc(21 * var(--u)); color: var(--pink); }
+.hud-icon-btn {
+  width: calc(40 * var(--u)); height: calc(40 * var(--u));
+  border-radius: 50%; border: 1px solid rgba(255,255,255,.28);
+  background: var(--ink-soft); color: var(--text);
+  display: grid; place-items: center; padding: 0;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .2s ease, transform .15s ease;
+}
+.hud-icon-btn:hover { background: rgba(247,115,164,.4); transform: scale(1.07); }
+.hud-icon-btn .hud-btn-icon { display: grid; place-items: center; }
+.hud-icon-btn svg { width: calc(21 * var(--u)); height: calc(21 * var(--u)); }
+.hud-icon-btn.hud-muted { color: var(--pink-hot); border-color: rgba(255,92,158,.6); }
+
+/* ---------- bottom-left: zone pill, minimap, handbrake chip ---------- */
+#hud-bottomleft {
+  position: absolute; left: calc(34 * var(--u)); bottom: calc(30 * var(--u));
+}
+#hud-zone {
+  display: inline-block; margin-bottom: calc(10 * var(--u));
+  padding: calc(5 * var(--u)) calc(16 * var(--u));
+  background: var(--ink-soft); border-radius: 999px;
+  font-size: calc(17 * var(--u)); font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+#hud-map-row { display: flex; align-items: flex-end; gap: calc(12 * var(--u)); }
+#hud-minimap-canvas {
+  width: calc(248 * var(--u)); height: calc(190 * var(--u));
+  border-radius: calc(18 * var(--u));
+  box-shadow: 0 10px 34px rgba(0,0,0,.5);
+}
+#hud-chips { display: flex; gap: calc(8 * var(--u)); padding-bottom: calc(4 * var(--u)); }
+.hud-chip {
+  width: calc(34 * var(--u)); height: calc(34 * var(--u)); border-radius: 50%;
+  display: grid; place-items: center; color: var(--text-dim);
+  background: var(--ink-soft); opacity: .45; transition: all .18s ease;
+}
+.hud-chip svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.hud-chip-on { opacity: 1; color: #fff; background: rgba(255,92,158,.75);
+  box-shadow: 0 0 18px rgba(255,92,158,.8); }
+
+/* ---------- card toasts, bottom right ---------- */
+#hud-toasts {
+  position: absolute; right: calc(34 * var(--u)); bottom: calc(34 * var(--u));
+  display: flex; flex-direction: column; gap: calc(10 * var(--u)); align-items: flex-end;
+}
+.hud-toast {
+  display: flex; align-items: center; gap: calc(13 * var(--u));
+  max-width: calc(420 * var(--u));
+  padding: calc(11 * var(--u)) calc(18 * var(--u)) calc(11 * var(--u)) calc(13 * var(--u));
+  background: var(--ink); border-radius: calc(12 * var(--u));
+  border-right: calc(4 * var(--u)) solid var(--pink);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0; transform: translateX(calc(26 * var(--u)));
+  transition: opacity .3s ease, transform .3s ease;
+}
+.hud-toast-in { opacity: 1; transform: none; }
+.hud-toast-out { opacity: 0; transform: translateX(calc(26 * var(--u))); }
+.hud-toast-mint { border-right-color: var(--mint); }
+.hud-toast-icon { display: grid; place-items: center; color: var(--pink); flex: 0 0 auto; }
+.hud-toast-mint .hud-toast-icon { color: var(--mint); }
+.hud-toast-icon svg { width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
+.hud-toast-text { display: flex; flex-direction: column; line-height: 1.2; }
+.hud-toast-text strong { font-size: calc(19 * var(--u)); font-weight: 700; letter-spacing: .03em; }
+.hud-toast-text small { font-size: calc(15 * var(--u)); color: var(--text-dim); }
+@keyframes hud-bump { 30% { transform: scale(1.045); } }
+.hud-toast-bump { animation: hud-bump .3s ease; }
+
+/* ---------- help / pause overlay ---------- */
+#hud-help {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 65%, rgba(64,20,52,.42), rgba(5,8,14,.78));
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  pointer-events: none;
+}
+#hud-help.hud-help-open { opacity: 1; visibility: visible; pointer-events: auto; }
+#hud-help-card {
+  width: min(880px, 92vw); max-height: 88vh; overflow: auto;
+  padding: calc(38 * var(--u)) calc(48 * var(--u));
+  background: rgba(10, 14, 22, 0.72); border-radius: calc(22 * var(--u));
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 30px 90px rgba(0,0,0,.65);
+}
+.hud-help-head { display: flex; justify-content: space-between; align-items: flex-start; }
+#hud-help h1, #hud-loading h1 {
+  margin: 0; font-size: calc(58 * var(--u)); font-weight: 800; font-style: italic;
+  letter-spacing: .01em; line-height: 1;
+}
+#hud-help h1 span, #hud-loading h1 span { color: var(--pink); }
+#hud-help-close {
+  background: none; border: none; color: var(--text-dim);
+  font-size: calc(26 * var(--u)); line-height: 1; padding: 4px;
+}
+#hud-help-close:hover { color: #fff; }
+.hud-help-cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(48 * var(--u));
+  margin-top: calc(30 * var(--u)); }
+#hud-help h2 {
+  margin: 0 0 calc(14 * var(--u)); font-size: calc(16 * var(--u));
+  letter-spacing: .32em; text-transform: uppercase; color: var(--pink);
+}
+#hud-help dl { margin: 0; display: grid; grid-template-columns: auto 1fr;
+  gap: calc(9 * var(--u)) calc(20 * var(--u)); align-items: center; }
+#hud-help dt {
+  font-weight: 700; font-size: calc(17 * var(--u)); white-space: nowrap;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  border-bottom-width: 3px; border-radius: calc(7 * var(--u));
+  padding: calc(3 * var(--u)) calc(10 * var(--u)); text-align: center;
+}
+#hud-help dd { margin: 0; font-size: calc(18 * var(--u)); color: var(--text-dim); }
+#hud-credits {
+  margin-top: calc(34 * var(--u)); padding-top: calc(18 * var(--u));
+  border-top: 1px solid rgba(255,255,255,.14);
+  font-size: calc(14.5 * var(--u)); line-height: 1.55; color: var(--text-dim);
+}
+
+/* ---------- loading screen ---------- */
+#hud-loading {
+  position: absolute; inset: 0; display: grid; place-items: end start;
+  background:
+    linear-gradient(180deg, rgba(20,10,34,.18), rgba(8,6,18,.66) 78%),
+    radial-gradient(ellipse at 72% 62%, rgba(255,140,90,.5), transparent 55%),
+    linear-gradient(180deg, #7d5aa8 0%, #d972a0 46%, #f2a56b 72%, #43304f 100%);
+  transition: opacity .8s ease, visibility .8s;
+  pointer-events: auto;
+}
+#hud-loading.hud-loading-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.hud-loading-inner { padding: 0 0 calc(64 * var(--u)) calc(64 * var(--u)); width: min(640px, 86vw); }
+.hud-loading-sub {
+  margin: calc(8 * var(--u)) 0 calc(30 * var(--u));
+  font-size: calc(19 * var(--u)); letter-spacing: .34em; text-transform: uppercase;
+  color: rgba(255,255,255,.85);
+}
+#hud-loading-bar { height: calc(5 * var(--u)); background: rgba(255,255,255,.28);
+  border-radius: 999px; overflow: hidden; }
+#hud-loading-bar-fill { height: 100%; width: 100%; transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--pink), #ffb36b); transition: transform .25s ease; }
+.hud-loading-row { display: flex; justify-content: space-between; margin-top: calc(12 * var(--u));
+  font-size: calc(16 * var(--u)); letter-spacing: .08em; color: rgba(255,255,255,.88); }
+#hud-loading-pct { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* ---------- small screens: shrink cluster, keep clean ---------- */
+@media (max-width: 760px) {
+  #hud { --u: calc(100vh / 760); }
+  #hud-compass { width: calc(260 * var(--u)); }
+  .hud-help-cols { grid-template-columns: 1fr; }
+  #hud-zone { display: none; }
+}
+/* Rev18 (user-directed): no reduced motion block — HUD/carousel
+   animations always run regardless of OS/browser motion settings. */
+
+/* Rev 12 integration overrides: the loading screen must be visible
+   while the rest of the HUD is still hidden (parent starts at
+   opacity 0 in hud.css). Gameplay elements appear with .hud-live. */
+#hud{opacity:1}
+#hud:not(.hud-live) #hud-compass,
+#hud:not(.hud-live) #hud-radio-strip,
+#hud:not(.hud-live) #hud-topright,
+#hud:not(.hud-live) #hud-bottomleft,
+#hud:not(.hud-live) #hud-toasts{visibility:hidden}
+#hud-compass,#hud-topright,#hud-bottomleft,#hud-toasts{transition:opacity .6s ease}
+
+/* Radio blank/off slot in the wheel cycle: empty dashed disc, no logo. */
+/* Blank/off slot: dashed disc drawn by ::after inside the fixed slot.
+   It scales with the carousel like a logo (44u -> ~64u when centred)
+   via the slot span's WAAPI scale tween in hud.js — same path as
+   station icons, no separate ::after transform. */
+.hud-radio-blank::after {
+  content: ''; box-sizing: border-box;
+  width: calc(44 * var(--u)); height: calc(44 * var(--u));
+  border: 2px dashed rgba(255,255,255,.45); border-radius: 50%;
+  transition: border-color .32s ease;
+}
+.hud-radio-current.hud-radio-blank::after { border-color: var(--pink); }
+
+/* ---------- street names (Rev 29/30): on-map labels + announcement --
+   Rev 30: the persistent name pill above the minimap is GONE (user:
+   names belong on the minimap roads, Apple/Google style — drawn on
+   canvas by js/ui/minimapLabels.js, no CSS). What remains here is
+   the lower-right change announcement: panel-free italic type over
+   a pink rule, GTA VI pink accent. Long names: single line,
+   ellipsis (full name in the title attr). */
+
+/* Lower-right announcement: panel-free italic type (loading
+   voice) over a pink rule. JS adds .hud-street-show on a street
+   change, .hud-street-fading after a 2000ms hold; fade is 600ms. */
+#hud-street-announce {
+  position: absolute; right: calc(34 * var(--u)); bottom: calc(30 * var(--u));
+  max-width: min(calc(560 * var(--u)), 62vw);
+  text-align: right; pointer-events: none;
+  opacity: 0; visibility: hidden;
+  transform: translateX(calc(26 * var(--u)));
+  transition: opacity .28s ease, transform .28s ease, visibility 0s .28s;
+}
+#hud-street-announce.hud-street-show {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .28s ease, transform .28s ease;
+}
+#hud-street-announce.hud-street-fading {
+  opacity: 0; transform: translateX(calc(14 * var(--u)));
+  transition: opacity .6s ease, transform .6s ease, visibility 0s .6s;
+}
+#hud-street-announce-rule {
+  width: calc(72 * var(--u)); height: 3px;
+  margin: 0 0 calc(8 * var(--u)) auto;
+  background: linear-gradient(90deg, transparent, var(--pink));
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.65));
+}
+#hud-street-announce-name {
+  font-size: calc(36 * var(--u)); font-weight: 800; font-style: italic;
+  line-height: 1.05; letter-spacing: .05em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 2px 6px rgba(0,0,0,.75), 0 0 22px rgba(0,0,0,.45);
+}
+/* Toasts vacate the corner while a street name is announced. */
+#hud-toasts { transition: transform .3s ease; }
+#hud.hud-street-announcing #hud-toasts {
+  transform: translateY(calc(-68 * var(--u)));
+}
+/* Hidden with the rest of the gameplay HUD until loading finishes. */
+#hud:not(.hud-live) #hud-street-announce { visibility: hidden; }
